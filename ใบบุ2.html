@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เป็นแฟนกันไหม 💘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:linear-gradient(145deg,#ffe6f0,#fff8fb 60%,#ffd5e6);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#7d3654}
+.wrap{width:min(94vw,460px)}.card{background:#fff9fc;padding:22px;border-radius:28px;box-shadow:0 14px 45px #c75e8b30;text-align:center;border:1px solid #ffd9e9}
+img.hero{width:100%;height:250px;object-fit:cover;border-radius:20px;background:#ffe8f2}
+h1{color:#e14c8b;font-size:28px;margin:15px 0 8px}#msg{white-space:pre-wrap;line-height:1.6;font-size:17px;margin:8px 0 16px}
+button{border:0;border-radius:99px;padding:12px 21px;font-weight:750;font-size:16px;cursor:pointer;transition:transform .22s ease, font-size .22s ease, padding .22s ease; margin:5px}
+#yes{background:#ff65a2;color:white;box-shadow:0 6px 16px #ff65a244}
+#no{background:#ffe4ef;color:#a64e70}
+#status{min-height:26px;color:#dc4382;font-weight:700;margin-top:10px}
+.edit{margin-top:15px;text-align:left;background:#fff0f6;padding:15px;border-radius:18px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}
+input,textarea{width:100%;padding:10px;border:1px solid #efbad1;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:80px;resize:vertical}.editButtons{text-align:center}
+.btn2{background:#f7c7db;color:#8e3d5d}
+.note{font-size:12px;color:#a26b82;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<img id="photo" class="hero" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=85" alt="ภาพความรัก">
+<h1 id="title">เป็นแฟนกันไหม? 💗</h1>
+<p id="msg">เราอยากมีเธออยู่ในทุกๆวัน
+ลองมาเป็นแฟนกันนะ 🥺</p>
+<div>
+<button id="yes" onclick="accept()">ตกลง 💖</button>
+<button id="no" onclick="decline()">ไม่ 🙈</button>
+</div><div id="status"></div>
+<div class="edit">
+<label>หัวข้อ</label><input id="titleInput" value="เป็นแฟนกันไหม? 💗">
+<label>ข้อความ</label><textarea id="msgInput">เราอยากมีเธออยู่ในทุกๆวัน
+ลองมาเป็นแฟนกันนะ 🥺</textarea>
+<label>เปลี่ยนรูป (เลือกรูปจากเครื่อง)</label><input id="imgInput" type="file" accept="image/*">
+<div class="editButtons">
+<button class="btn2" onclick="preview()">ดูตัวอย่าง</button>
+<button class="btn2" onclick="share()">ส่ง / แชร์ 💌</button>
+</div>
+<p class="note">กด “ไม่” แล้วปุ่ม “ตกลง” จะใหญ่ขึ้นทุกครั้ง 😄 แก้รูป/ข้อความได้จากช่องด้านบน</p>
+</div>
+</div></div>
+<script>
+let yesScale=1, noCount=0, imgUrl="";
+function preview(){document.getElementById("title").textContent=document.getElementById("titleInput").value;document.getElementById("msg").textContent=document.getElementById("msgInput").value;if(imgUrl)document.getElementById("photo").src=imgUrl;document.getElementById("status").textContent="";}
+document.getElementById("imgInput").addEventListener("change",ev=>{const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{imgUrl=reader.result;document.getElementById("photo").src=imgUrl;};reader.readAsDataURL(file);});
+function decline(){noCount++;yesScale=Math.min(yesScale+0.22,4);const yes=document.getElementById("yes");yes.style.transform=`scale(${yesScale})`;document.getElementById("status").textContent=["แน่ใจเหรอ 🥹","ลองคิดใหม่อีกทีน้า 💓","ปุ่มตกลงเริ่มใหญ่แล้วนะ 😳","กดตกลงเถอะน้าาา 💞"][Math.min(noCount-1,3)];}
+function accept(){document.getElementById("status").textContent="เย้ๆๆ ดีใจที่สุดเลย 💕🥰";document.getElementById("title").textContent="รักนะ 💗";}
+async function share(){preview();const title=document.getElementById("title").textContent;const message=document.getElementById("msg").textContent;const text=`${title}\n\n${message}`;if(navigator.share){try{await navigator.share({title,text,url:location.href});}catch(e){}}else{try{await navigator.clipboard.writeText(text+"\n"+location.href);document.getElementById("status").textContent="คัดลอกข้อความแล้ว! นำไปส่งได้เลย 💌";}catch(e){prompt("คัดลอกข้อความนี้ไปส่ง",text+"\n"+location.href);}}}
+</script>
+</body>
+</html>
